@@ -1,0 +1,7 @@
+node_modules
+report/snapshots
+dist
+.idea
+state.json
+.env.local
+report/results.json

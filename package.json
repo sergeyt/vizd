@@ -1,0 +1,33 @@
+{
+  "name": "vizdiff",
+  "description": "find visual regressions easily",
+  "version": "1.0.0",
+  "main": "dist/main.js",
+  "license": "proprietary",
+  "scripts": {
+    "pretest": "yarn tsc",
+    "test": "node lib/main.js",
+    "build": "yarn tsc",
+    "start": "node dist/main.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.5.0",
+    "image-snapshot-diff": "^0.2.0",
+    "isomorphic-unfetch": "^4.0.2",
+    "lodash": "^4.17.21",
+    "pino": "^9.7.0",
+    "pixelmatch": "^7.1.0",
+    "playwright": "^1.52.0",
+    "pngjs": "^7.0.0",
+    "ssim.js": "^3.5.0",
+    "url-join": "^5.0.0",
+    "yargs": "^17.7.2"
+  },
+  "devDependencies": {
+    "@types/lodash": "^4.17.17",
+    "@types/node": "^22.15.21",
+    "prettier": "^3.5.3",
+    "pretty-quick": "^4.1.1",
+    "typescript": "^5.8.3"
+  }
+}
