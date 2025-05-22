@@ -11,7 +11,7 @@ export async function getPages(): Promise<Page[]> {
       path: "/agents",
     },
     {
-      name: "agents",
+      name: "tasks",
       path: "/tasks",
     },
   ];

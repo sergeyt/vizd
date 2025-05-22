@@ -1,6 +1,5 @@
 import fs from "fs";
 import path from "path";
-import log from "./logger";
 import * as config from "./config";
 
 const reportPath = path.resolve(config.rootDir, "report", "results.json");
@@ -21,13 +20,13 @@ const defaultEnv = {
 
 // TODO add code context
 // nodejs callback to handle errors
-function logError(error) {
+function logError(error: any) {
   if (error) {
-    log.error({error}, "error");
+    console.error("error", error);
   }
 }
 
-function append(data) {
+function append(data: string) {
   fs.appendFile(reportPath, data, { encoding: "utf-8" }, logError);
 }
 
@@ -38,6 +37,7 @@ export class Report {
     fs.writeFileSync(reportPath, "[\n", { encoding: "utf-8" });
   }
 
+  // TODO result type
   async log(result) {
     this.count += 1;
     const { test } = result;

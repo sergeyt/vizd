@@ -1,23 +1,22 @@
 import _ from "lodash";
 import { Page } from "playwright";
 import { getClassList } from "./utils";
-import log from "./logger";
 
 const waitOptions: any = { state: "visible", timeout: 5000 };
 
-function isTimeout(err) {
+function isTimeout(err: any) {
   return _.isObject(err) && (err as any).name === "TimeoutError";
 }
 
-function logError(error) {
+function logError(error: any) {
   if (isTimeout(error)) {
-    log.warn("playwright timeout");
+    console.warn("playwright timeout");
   } else {
-    log.error({ error }, "playwright error");
+    console.error("playwright error", error);
   }
 }
 
-async function waitImages(page) {
+async function waitImages(page: Page) {
   return await page.evaluateHandle(function checkImagesLoaded() {
     var list = document.querySelectorAll("img");
     var images = [].slice.call(list);

@@ -1,55 +1,62 @@
 import {BrowserContext, Page as BrowserPage} from "playwright";
+import { test as base, expect } from "@playwright/test";
 import urlJoin from "url-join";
 import {App, TestCase} from "./types";
 import {screenshot} from "./screenshot";
 import diff from "./diff";
-import log from "./logger";
 import config, {SiteConfig} from "./config";
+import {Report} from "./report";
+
+type CustomContext = {
+  siteConfig: SiteConfig;
+};
+
+const test = base.extend<CustomContext>({
+  siteConfig: async ({}, use, testInfo) => {
+    await use(config.testing);
+  }
+});
 
 export async function runTest(
   app: App,
   context: BrowserContext,
-  test: TestCase
+  test: TestCase,
+  report: Report,
 ) {
   const page = await context.newPage();
-  const result = await executeTest(app, page, test);
+  await executeTest(app, page, test, report);
   await page.close({ runBeforeUnload: true });
-  return result;
 }
 
-async function executeTest(app: App, page: BrowserPage, test: TestCase) {
-  if (config.verbose) {
-    log.debug(`checking ${test.name}`);
-  }
+async function executeTest(app: App, page: BrowserPage, testCase: TestCase, report: Report) {
+  test.describe(testCase.name, async () => {
+    async function take(conf: SiteConfig) {
+      // TODO set current to page context
+      config.current = conf;
+      const url = urlJoin(conf.site, testCase.page.path);
+      const image = await screenshot(app, page, url, testCase);
+      return { url, image };
+    }
 
-  async function take(conf: SiteConfig) {
-    // TODO set current to page context
-    config.current = conf;
-    const url = urlJoin(conf.site, test.page.path);
-    const image = await screenshot(app, page, url, test);
-    return { url, image };
-  }
-
-  // TODO can it run in parallel?
-  const actual = await take(config.testing);
-  if (!actual) {
-    return { skip: true };
-  }
+    // TODO can it run in parallel?
+    const actual = await take(config.testing);
+    if (!actual) {
+      // TODO warn about that or fail?
+      return;
+    }
 
 
-  const expected = await take(config.stable);
-  if (!expected) {
-    log.error({ page: test.page }, `cannot take baseline snapshot for`);
-    return { skip: true };
-  }
+    const expected = await take(config.stable);
+    if (!expected) {
+      // TODO warn about that or fail?
+      return;
+    }
 
-  const result = diff(actual.image, expected.image, test);
-  result.test = test;
-  if (!result.pass) {
-    log.info({ url: actual.url }, `FAIL`);
-  }
+    const result = diff(actual.image, expected.image, testCase);
+    result.test = testCase;
+    expect(result.pass).toBeTruthy(`${testCase.name} failed`);
 
-  // TODO run interactive test cases
-
-  return result;
+    report.log(result);
+    return result;
+  });
 }

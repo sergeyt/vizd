@@ -1,7 +1,6 @@
 import { Page as BrowserPage } from "playwright-core";
 import { TestCase, App } from "./types";
 import { waitApp } from "./wait";
-import log from "./logger";
 
 export async function screenshot(
   app: App,
@@ -19,12 +18,14 @@ export async function screenshot(
   }
 
   if (result === "timeout") {
-    log.warn(`TIMEOUT: ${url}`);
+    // TODO should we fail here?
+    console.warn(`TIMEOUT: ${url}`);
     return undefined;
   }
 
   if (!result) {
-    log.warn(`FIXME: ${url}`);
+    // TODO should we fail here?
+    console.warn(`FIXME: ${url}`);
     return undefined;
   }
 
