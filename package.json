@@ -1,12 +1,10 @@
 {
   "name": "vizdiff",
-  "description": "find visual regressions easily",
+  "description": "helps to find regressions",
   "version": "1.0.0",
   "main": "dist/main.js",
   "license": "proprietary",
   "scripts": {
-    "pretest": "yarn tsc",
-    "test": "node lib/main.js",
     "build": "yarn tsc",
     "start": "node dist/main.js"
   },

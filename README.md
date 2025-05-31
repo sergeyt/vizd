@@ -1,4 +1,4 @@
-# VizDiff - Visual Regression Automation
+# VizDiff (codename Вездеход)
 
 This program can compare screenshots of two different versions of the web app.
 

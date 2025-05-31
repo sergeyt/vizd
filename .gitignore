@@ -3,5 +3,6 @@ report/snapshots
 dist
 .idea
 state.json
+.env
 .env.local
 report/results.json
