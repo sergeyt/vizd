@@ -1,11 +1,12 @@
-import {BrowserContext, Page as BrowserPage} from "playwright";
+import { BrowserContext, Page as BrowserPage } from "playwright";
 import { test as base, expect } from "@playwright/test";
 import urlJoin from "url-join";
-import {App, TestCase} from "./types";
-import {screenshot} from "./screenshot";
+import { App, TestCase } from "./types";
+import { screenshot } from "./screenshot";
 import diff from "./diff";
-import config, {SiteConfig} from "./config";
-import {Report} from "./report";
+import config, { SiteConfig } from "./config";
+import { Report } from "./report";
+import { loginIfNeeded } from "./apps/regie/login";
 
 type CustomContext = {
   siteConfig: SiteConfig;
@@ -14,7 +15,7 @@ type CustomContext = {
 const test = base.extend<CustomContext>({
   siteConfig: async ({}, use, testInfo) => {
     await use(config.testing);
-  }
+  },
 });
 
 export async function runTest(
@@ -24,11 +25,18 @@ export async function runTest(
   report: Report,
 ) {
   const page = await context.newPage();
-  await executeTest(app, page, test, report);
+  config.current = config.testing;
+  await loginIfNeeded(page);
+  // await executeTest(app, page, test, report);
   await page.close({ runBeforeUnload: true });
 }
 
-async function executeTest(app: App, page: BrowserPage, testCase: TestCase, report: Report) {
+async function executeTest(
+  app: App,
+  page: BrowserPage,
+  testCase: TestCase,
+  report: Report,
+) {
   test.describe(testCase.name, async () => {
     async function take(conf: SiteConfig) {
       // TODO set current to page context
@@ -44,7 +52,6 @@ async function executeTest(app: App, page: BrowserPage, testCase: TestCase, repo
       // TODO warn about that or fail?
       return;
     }
-
 
     const expected = await take(config.stable);
     if (!expected) {

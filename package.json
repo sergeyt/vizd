@@ -6,7 +6,8 @@
   "license": "proprietary",
   "scripts": {
     "build": "yarn tsc",
-    "start": "node dist/main.js"
+    "start": "node dist/main.js",
+    "watch": "tsc -w"
   },
   "dependencies": {
     "@playwright/test": "^1.52.0",
@@ -19,7 +20,7 @@
     "playwright": "^1.52.0",
     "pngjs": "^7.0.0",
     "ssim.js": "^3.5.0",
-    "url-join": "^5.0.0",
+    "url-join": "^4.0.1",
     "yargs": "^17.7.2"
   },
   "devDependencies": {

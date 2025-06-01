@@ -49,7 +49,7 @@ async function main() {
     const chunks = _.chunk(testCases, chunkSize);
 
     // TODO control concurrency via args
-    bluebird.map(
+    await bluebird.map(
       chunks,
       async (chunk) => {
         await bluebird.map(
